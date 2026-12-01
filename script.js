@@ -33,14 +33,28 @@ if (contactForm) {
             return;
         }
 
-        formNotice.textContent =
-            "ALGUÉM VAI ENTRAR EM CONTATO COM VC EM 5 MIN";
-
-        formNotice.classList.remove("form-error");
-        formNotice.hidden = false;
-
-        formNotice.scrollIntoView({
+         formNotice.scrollIntoView({
             behavior: "smooth",
+            block: "nearest"
+        });
+
+        return;
+    }
+
+    // MOSTRA A MENSAGEM DE CONFIRMAÇÃO.
+    formNotice.textContent =
+        "ALGUÉM VAI ENTRAR EM CONTATO COM VC EM 5 MIN";
+
+    formNotice.classList.remove("form-error");
+    formNotice.hidden = false;
+
+    // Leva a caixa de confirmação até a área visível.
+    formNotice.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+});
+
             block: "nearest"
         });
     });
