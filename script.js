@@ -3,43 +3,45 @@
 const contactForm = document.getElementById("contactForm");
 const formNotice = document.getElementById("formNotice");
 
-contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
+if (contactForm) {
+    contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
 
-    const reason = document.getElementById("contactReason").value;
+        const reason = document.getElementById("contactReason").value;
 
-    const message = document
-        .getElementById("contactMessage")
-        .value
-        .trim();
+        const message = document
+            .getElementById("contactMessage")
+            .value
+            .trim();
 
-    formNotice.hidden = true;
-    formNotice.classList.remove("form-error");
-    formNotice.textContent = "";
+        formNotice.hidden = true;
+        formNotice.classList.remove("form-error");
+        formNotice.textContent = "";
 
-    if (!reason || !message) {
+        if (!reason || !message) {
+            formNotice.textContent =
+                "Por favor, preencha todos os campos.";
+
+            formNotice.classList.add("form-error");
+            formNotice.hidden = false;
+
+            formNotice.scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
+
+            return;
+        }
+
         formNotice.textContent =
-            "Por favor, preencha todos os campos.";
+            "ALGUÉM VAI ENTRAR EM CONTATO COM VC EM 5 MIN";
 
-        formNotice.classList.add("form-error");
+        formNotice.classList.remove("form-error");
         formNotice.hidden = false;
 
         formNotice.scrollIntoView({
             behavior: "smooth",
             block: "nearest"
         });
-
-        return;
-    }
-
-    formNotice.textContent =
-        "ALGUÉM VAI ENTRAR EM CONTATO COM VC EM 5 MIN";
-
-    formNotice.classList.remove("form-error");
-    formNotice.hidden = false;
-
-    formNotice.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
     });
-});
+}
